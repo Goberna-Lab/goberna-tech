@@ -27,7 +27,7 @@ document.documentElement.classList.add("js");
 $("#year").textContent = new Date().getFullYear();
 
 const bar = $("#bar");
-const paginas = { home: $("#home"), servicios: $("#nuestros-servicios"), nosotros: $("#quienes-somos"), munitech: $("#munitech"), plataformas: $("#plataformas"), articulo: $("#ganaste-ahora-que"), modulo: $("#modulo") };
+const paginas = { home: $("#home"), servicios: $("#nuestros-servicios"), nosotros: $("#quienes-somos"), munitech: $("#munitech"), plataformas: $("#plataformas"), articulo: $("#articulo"), modulo: $("#modulo") };
 const modulo = paginas.modulo;
 const TITULO = document.title;
 let soltar = null; // limpieza del módulo abierto (relojes, observadores)
@@ -197,7 +197,14 @@ function ruta() {
     scrollTo({ top: 0, behavior: "instant" });
     return;
   }
-  // Artículo del blog: su propia página.
+  // Artículo del blog. Dos formas: la página real /blog/<slug>/ (scripts/bravo.mjs la escribe con <html data-bravo-articulo>,
+  // y su <title> ya es el del artículo, que es el TITULO de arriba) y el enlace viejo #ganaste-ahora-que, que sigue abriendo
+  // el artículo de respaldo del index.html.
+  if (!hash && "bravoArticulo" in document.documentElement.dataset) {
+    mostrar("articulo");
+    scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
   if (hash === "#ganaste-ahora-que") {
     mostrar("articulo");
     document.title = `${paginas.articulo.querySelector("h1").textContent} | Goberna Tech`;
@@ -248,11 +255,11 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-interes]");
   if (a) $('#contact-form [name="interes"]').value = a.dataset.interes;
 });
-// Los datos van a Bravo, el panel de Goberna, igual que en el Foro de Estado. El tenant "goberna-tech" tiene que
-// existir en Bravo (npm run create-tenant -w @goberna/bravo-api -- goberna-tech "Goberna Tech"); si no, Bravo
+// Los datos van a Bravo, el panel de Goberna, igual que en el Foro de Estado. El tenant "gobernatech" tiene que
+// existir en Bravo (npm run create-tenant -w @goberna/bravo-api -- gobernatech "Goberna Tech"); si no, Bravo
 // responde 404 y la persona ve el aviso de error con el enlace a WhatsApp.
 const BRAVO_CONTACTO = "https://bravo.goberna.us/v1/public/contact";
-const BRAVO_TENANT = "goberna-tech";
+const BRAVO_TENANT = "gobernatech"; // el mismo de index.html (track.js) y de scripts/bravo.mjs
 const WSP_VENTAS = "https://wa.me/51907772155";
 
 $("#contact-form").addEventListener("submit", async (e) => {
@@ -271,7 +278,11 @@ $("#contact-form").addEventListener("submit", async (e) => {
     return;
   }
   const v = (nombre) => form.elements[nombre].value.trim();
+  // Recorrido de la visita (UTM, dispositivo, scroll, con qué botón abrió el formulario): lo expone track.js y viaja
+  // pegado al lead. Se pide AL ENVIAR, no antes. Primero va el contexto, para que ningún campo del formulario se pise.
+  const contexto = (typeof window.bravoContexto === "function" && window.bravoContexto()) || {};
   const datos = {
+    ...contexto,
     tenant: BRAVO_TENANT,
     name: `${v("nombre")} ${v("apellido")}`,
     email: v("correo"),

@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Panel de Bravo de Goberna Tech: https://gobernatech.com/panel/
+
+  Vive en public/ a propósito: Vite lo copia tal cual a dist/, así NO pasa por el bundle del sitio ni hereda su CSS
+  (el bundle del panel trae su propio Tailwind y el CSS del sitio le rompe el layout). Es el mismo patrón de
+  Roberth-landing y Giampietri.
+
+  No opcional:
+    - el div tiene que ser id="bravo-admin" (mount point exacto del bundle).
+    - window.__BRAVO__ tiene que existir ANTES de cargar el bundle (orden de los <script>).
+    - el dominio tiene que estar en el CORS_ORIGIN de Bravo: https://gobernatech.com y https://www.gobernatech.com
+      (add-cors-origin pide sudo en VPS2; ver docs/RUNBOOK-alta-de-landings.md de Bravo). Sin eso el panel carga
+      pero el login falla con un error de CORS.
+  El `tenant` es solo para mostrar: el aislamiento real lo da el JWT.
+  Sin `manifestUrl`: el sitio todavía no publica site-manifest.json (artículos, formularios y SEO funcionan igual;
+  «Mi sitio» queda vacío hasta que el sitio pase a páginas editables).
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/isotipo.svg" />
+    <title>Panel — Goberna Tech</title>
+  </head>
+  <body>
+    <div id="bravo-admin"></div>
+    <script>
+      window.__BRAVO__ = {
+        tenant: 'gobernatech',
+        apiUrl: 'https://bravo.goberna.us',
+        siteUrl: 'https://gobernatech.com',
+        panelBundleUrl: 'https://bravo.goberna.us/bravo-admin.umd.js',
+      }
+    </script>
+    <script src="https://bravo.goberna.us/bravo-admin.umd.js"></script>
+  </body>
+</html>

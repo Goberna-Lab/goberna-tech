@@ -35,6 +35,9 @@
     <meta name="theme-color" content="#020819" />
     <link rel="apple-touch-icon" href="%VITE_SITIO%apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/isotipo.svg" />
+    <!-- Analítica de Bravo (sin cookies): visitas, de dónde llegan y qué miran. Se apaga sola en localhost. El tenant tiene que
+         ser el mismo que BRAVO_TENANT de src/home.js. -->
+    <script src="https://bravo.goberna.us/v1/public/track.js" data-tenant="gobernatech" defer></script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body class="g">
@@ -264,7 +267,8 @@
         </div>
       </section>
 
-      <!-- 5. Blog. Las tres entradas son las del mockup: todavía no tienen artículo. -->
+      <!-- 5. Blog. Las tarjetas entre los comentarios "bravo:posts" las reemplaza scripts/bravo.mjs en el build con los artículos
+         publicados en Bravo (los de aquí son el respaldo: dev, GitHub Pages y si Bravo no responde). -->
       <section class="g-blog" id="blog">
         <div class="g-wrap">
           <div class="g-blog-cab">
@@ -278,6 +282,7 @@
             <a class="g-btn g-btn-linea-oro" href="#blog" data-pendiente>Ver todo</a>
           </div>
           <div class="g-posts">
+            <!-- bravo:posts:inicio -->
             <!-- Primer artículo publicado: abre su página (#ganaste-ahora-que). La portada es el dato del artículo,
                  sin foto. -->
             <article class="g-post">
@@ -307,6 +312,7 @@
                 <p class="g-post-meta"><img src="/isotipo.svg" alt="" width="20" height="20" /><span><b>Goberna Tech</b>Tecnología</span></p>
               </div>
             </article>
+            <!-- bravo:posts:fin -->
           </div>
         </div>
       </section>
@@ -648,7 +654,8 @@
     </main>
 
     <!-- Artículo del blog. Texto: documento "Ganaste, ¿ahora qué?" (Google Docs, 26/11/2026), versión redactada. -->
-    <main id="ganaste-ahora-que" class="g-pag g-art" hidden>
+    <main id="articulo" class="g-pag g-art" hidden>
+      <!-- bravo:articulo:inicio -->
       <article class="g-wrap g-art-in">
         <nav class="g-art-ruta" aria-label="Ruta"><a href="#blog">Blog</a><span aria-hidden="true">/</span><span>Comunicación política</span></nav>
         <h1>Ganaste, ¿ahora qué? Comunica para no perder al electorado</h1>
@@ -737,6 +744,7 @@
         </aside>
         <a class="g-art-volver" href="#blog">← Volver al blog</a>
       </article>
+      <!-- bravo:articulo:fin -->
     </main>
 
     <!-- Página de una plataforma. La arma src/home.js con lo que hay en src/modulos. -->

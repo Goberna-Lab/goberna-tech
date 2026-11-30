@@ -2100,6 +2100,55 @@ body:has(.g-hero.g-arrastrando) .g-cursor .g-cursor-aro {
   text-wrap: balance;
 }
 
+/* Lo que trae el editor de Bravo: listas, citas, enlaces, imágenes y la portada del artículo. */
+.g-art-cuerpo h3,
+.g-art-cuerpo h4 {
+  margin-top: 1.6em;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.g-art-cuerpo ul,
+.g-art-cuerpo ol {
+  margin: 1.1em 0 0;
+  padding-left: 1.4em;
+}
+.g-art-cuerpo li + li {
+  margin-top: 0.45em;
+}
+.g-art-cuerpo a {
+  color: var(--g-oro, #c9a46e);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.g-art-cuerpo blockquote {
+  margin: 1.8em 0;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 3px solid var(--g-oro, #c9a46e);
+  color: #fff;
+}
+.g-art-cuerpo img,
+.g-art-portada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.g-art-cuerpo figure {
+  margin: 1.8em 0;
+}
+.g-art-cuerpo figcaption {
+  margin-top: 0.6em;
+  font-size: 0.85em;
+  color: rgba(228, 233, 242, 0.6);
+}
+.g-art-portada {
+  margin: clamp(22px, 2.2vw, 36px) 0 0;
+}
+.g-art .g-post-meta .g-art-fecha {
+  margin-left: auto;
+}
+
 /* El dato de la encuesta, como gráfico. */
 .g-art-dato {
   margin: 1.8em 0;
