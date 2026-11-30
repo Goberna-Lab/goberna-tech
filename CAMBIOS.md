@@ -1,5 +1,18 @@
 # Cambios
 
+## Aviso de cookies (30/11/2026)
+
+Pedido: "agrega el aviso de cookies" (GA4 ya estaba activo, sin consentimiento).
+
+- **Aviso** (`src/cookies.js`, `index.html`, `src/home.css`): abajo a la izquierda, con **Rechazar** y **Aceptar** al mismo nivel. La elección se recuerda (`localStorage`, clave
+  `gt-cookies`) y se puede cambiar desde «Preferencias de cookies» en el pie. Al rechazar se borran las cookies `_ga*` que hubiera.
+- **Consent Mode de Google** (`scripts/bravo-lib.mjs`): desde el `<head>`, ANTES de cargar GA4/GTM/Pixel, todo arranca en «denegado»; solo pasa a «concedido» si la persona
+  ya aceptó. Mientras esté denegado, Google solo recibe pings sin cookies ni identificadores (modo avanzado). El Meta Pixel arranca revocado.
+- **Solo si hay medición:** el aviso aparece únicamente si en Bravo hay GA4, Tag Manager o Meta Pixel cargados (`<html data-medicion>`). La analítica propia de Bravo
+  (`track.js`) no usa cookies y no necesita aviso.
+- Pruebas: 20 (2 nuevas) y recorrido completo en el navegador.
+- Pendiente: el sitio no tiene página de política de privacidad; el aviso no enlaza a ninguna.
+
 ## Conversión del formulario en Google Analytics (30/11/2026)
 
 Pedido: "agrega el evento de conversión del formulario".

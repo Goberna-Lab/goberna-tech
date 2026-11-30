@@ -124,6 +124,16 @@ export function aplicarSeoDelSitio(html, seo, { base }) {
   );
 
   const cuerpo = [];
+  const hayMedicion = !!(seo.gtm_id || seo.ga4_id || seo.meta_pixel_id);
+  if (hayMedicion) {
+    // Consent Mode de Google: TODO arranca denegado y solo pasa a «granted» si la persona ya aceptó antes (src/cookies.js guarda la
+    // elección en localStorage, clave gt-cookies). Va ANTES que gtm.js / gtag.js / fbq: si va después, ya salieron con cookies.
+    // Define gtag aquí porque el de GA4 viene después.
+    cabeza.push(
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var ok=false;try{ok=localStorage.getItem('gt-cookies')==='aceptado'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:ok?'granted':'denied'});</script>`,
+    );
+    h = h.replace(/<html lang="es"/, '<html lang="es" data-medicion');
+  }
   if (seo.gtm_id) {
     cabeza.push(
       `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${seo.gtm_id}');</script>`,
@@ -138,7 +148,7 @@ export function aplicarSeoDelSitio(html, seo, { base }) {
   }
   if (seo.meta_pixel_id) {
     cabeza.push(
-      `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${seo.meta_pixel_id}');fbq('track','PageView');</script>`,
+      `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');var ok=false;try{ok=localStorage.getItem('gt-cookies')==='aceptado'}catch(e){}if(!ok)fbq('consent','revoke');fbq('init','${seo.meta_pixel_id}');fbq('track','PageView');</script>`,
     );
     // Un <noscript> con <img> no es válido dentro del <head>: va al comienzo del body.
     cuerpo.push(`<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${seo.meta_pixel_id}&amp;ev=PageView&amp;noscript=1" /></noscript>`);

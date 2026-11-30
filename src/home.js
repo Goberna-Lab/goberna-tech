@@ -21,6 +21,7 @@ import { montarEjes } from "./ejes.js";
 import { montarCursor } from "./cursor.js";
 import { montarCredo } from "./credo.js";
 import { montarEfectos } from "./efectos.js";
+import { montarCookies } from "./cookies.js";
 
 const $ = (s) => document.querySelector(s);
 document.documentElement.classList.add("js");
@@ -62,6 +63,7 @@ montarCursor();
 
 /* ---------- Misión y visión: las frases se encienden palabra por palabra al bajar ---------- */
 montarCredo($(".g-credo"), { quieto: sinMovimiento });
+montarCookies();
 
 /* ---------- Servicios: su página, un bloque por eje con un servicio a la vez (ejes.js) ---------- */
 // Las pestañas con carrusel de tarjetas (carrusel.js) quedaron guardadas sin usar.
