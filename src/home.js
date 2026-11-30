@@ -302,6 +302,11 @@ $("#contact-form").addEventListener("submit", async (e) => {
       body: JSON.stringify(datos),
     });
     if (!res.ok) throw new Error(`Bravo respondió ${res.status}`);
+    // Conversión: solo cuando Bravo confirmó que guardó el lead. `generate_lead` es el evento recomendado de GA4 para esto (en GA4 se
+    // marca como evento clave). Sin datos personales: ni nombre, ni correo, ni teléfono; solo qué servicio miraba. `gtag` y `fbq` solo
+    // existen si el cliente cargó su ID de GA4 / Meta Pixel en Bravo (Ajustes → SEO y medición); si no, no pasa nada.
+    if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_id: "contact-form", interes: datos.interes || "general" });
+    if (typeof window.fbq === "function") window.fbq("track", "Lead");
     form.reset();
     form.elements.interes.value = "";
     avisar(`Gracias, ${datos.nombre}. Recibimos tu solicitud y te escribiremos pronto.`, false);

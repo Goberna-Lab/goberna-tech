@@ -1,5 +1,13 @@
 # Cambios
 
+## Conversión del formulario en Google Analytics (30/11/2026)
+
+Pedido: "agrega el evento de conversión del formulario".
+
+- **`generate_lead`** (`src/home.js`): al enviar el formulario de contacto y confirmar Bravo que guardó el lead, se manda ese evento a GA4 (el recomendado por Google para
+  esto), con el servicio que miraba la persona (`interes`). No lleva datos personales. En GA4 está marcado como evento clave.
+- Si hay Meta Pixel cargado en Bravo, también manda `Lead`. Sin GA4 ni Pixel cargados no hace nada.
+
 ## Listado de artículos en /blog/ (30/11/2026)
 
 Pedido: "crea el listado /blog/ con todos los artículos".
