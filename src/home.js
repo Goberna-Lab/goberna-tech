@@ -197,18 +197,16 @@ function ruta() {
     scrollTo({ top: 0, behavior: "instant" });
     return;
   }
-  // Artículo del blog. Dos formas: la página real /blog/<slug>/ (scripts/bravo.mjs la escribe con <html data-bravo-articulo>,
-  // y su <title> ya es el del artículo, que es el TITULO de arriba) y el enlace viejo #ganaste-ahora-que, que sigue abriendo
-  // el artículo de respaldo del index.html.
+  // Artículo del blog: la página real /blog/<slug>/ (scripts/bravo.mjs la escribe con <html data-bravo-articulo>, y su <title>
+  // ya es el del artículo, que es el TITULO de arriba).
   if (!hash && "bravoArticulo" in document.documentElement.dataset) {
     mostrar("articulo");
     scrollTo({ top: 0, behavior: "instant" });
     return;
   }
+  // Enlace viejo, de cuando el artículo era una sección de esta página: ahora es /blog/ganaste-ahora-que/ (publicado en Bravo).
   if (hash === "#ganaste-ahora-que") {
-    mostrar("articulo");
-    document.title = `${paginas.articulo.querySelector("h1").textContent} | Goberna Tech`;
-    scrollTo({ top: 0, behavior: "instant" });
+    location.replace("/blog/ganaste-ahora-que/");
     return;
   }
   const venia = paginas.home.hidden;

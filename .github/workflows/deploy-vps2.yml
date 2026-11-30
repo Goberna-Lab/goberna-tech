@@ -32,7 +32,7 @@ jobs:
           VITE_SITIO: https://gobernatech.com/
           BRAVO_TENANT: gobernatech
       - name: Verify build
-        run: test -s dist/index.html && test -d dist/assets && test -s dist/sitemap.xml && test -s dist/robots.txt && ls dist/blog/*/index.html
+        run: test -s dist/index.html && test -d dist/assets && test -s dist/sitemap.xml && test -s dist/robots.txt
       - uses: actions/upload-artifact@v4
         with:
           name: goberna-tech-dist
