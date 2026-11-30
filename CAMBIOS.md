@@ -5,7 +5,9 @@
 Pedido: "agrega el evento de conversión del formulario".
 
 - **`generate_lead`** (`src/home.js`): al enviar el formulario de contacto y confirmar Bravo que guardó el lead, se manda ese evento a GA4 (el recomendado por Google para
-  esto), con el servicio que miraba la persona (`interes`). No lleva datos personales. En GA4 está marcado como evento clave.
+  esto), con el servicio que miraba la persona (`interes`). No lleva datos personales. Verificado en «Tiempo real» de GA4.
+  **Falta marcarlo como evento clave** en Analytics (Administrar → Visualización de datos → Eventos → estrella): la propiedad es nueva y GA4 solo deja marcar un
+  evento cuando ya aparece en «Eventos recientes», hasta 24 horas después del primero.
 - Si hay Meta Pixel cargado en Bravo, también manda `Lead`. Sin GA4 ni Pixel cargados no hace nada.
 
 ## Listado de artículos en /blog/ (30/11/2026)
