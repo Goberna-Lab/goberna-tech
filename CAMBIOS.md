@@ -1,5 +1,25 @@
 # Cambios
 
+## Bravo: artículos, formulario y SEO desde el panel (30/11/2026)
+
+Pedido: vincular la web con Bravo (publicar artículos, guardar los datos del formulario, ver y manejar SEO y metadatos), como las demás webs del grupo.
+
+- **Formulario** (`src/home.js`): el `tenant` correcto es `gobernatech` (el de antes, `goberna-tech`, no existía en Bravo y el
+  envío fallaba). Además manda el recorrido de la visita (`bravoContexto()`: UTM, dispositivo, scroll, botón con el que abrió el formulario).
+- **Panel propio** (`public/panel/index.html`): `https://gobernatech.com/panel/` carga el panel de Bravo con el tenant `gobernatech`, igual que las demás
+  webs del grupo. Necesita `https://gobernatech.com` y `https://www.gobernatech.com` en el `CORS_ORIGIN` de Bravo. `robots.txt` no deja indexarlo.
+- **Analítica** (`index.html`): carga `track.js` de Bravo (sin cookies; se apaga en localhost).
+- **Artículos** (`scripts/bravo.mjs`, `scripts/bravo-lib.mjs`): `npm run build` ahora pide a Bravo los artículos publicados y escribe
+  una página real por artículo en `dist/blog/<slug>/index.html` (con su título, descripción, canonical, Open Graph, Twitter y JSON-LD),
+  más `sitemap.xml` y `robots.txt`. Las tarjetas del blog de la portada salen de los mismos artículos. Si Bravo no responde
+  o no tiene artículos, usa `content/seed.json` (el artículo actual) y deja un warning en el run.
+- **SEO del sitio** (Ajustes → SEO y medición en Bravo): nombre, idioma, imagen para compartir, logo, redes (`sameAs`), Meta Pixel, GA4, GTM
+  y verificación de Search Console se aplican al `<head>` en el build. Lo que no se cargue queda como estaba en `index.html`.
+- **Pruebas** (`npm test`): `scripts/bravo-lib.test.mjs`, sin dependencias. El deploy a gobernatech.com las corre.
+- **Estilos** (`src/home.css`): listas, citas, enlaces e imágenes dentro de un artículo escrito en el editor de Bravo.
+- `index.html`: el artículo escrito a mano pasa a ser el respaldo; las marcas `bravo:posts` y `bravo:articulo` son donde escribe el build.
+  El gráfico de barras de la encuesta del artículo pasó a una cita (el editor de Bravo no tiene gráficos).
+
 ## "Del Grupo" más grande, en Montserrat Bold (27/11/2026)
 
 - **`src/home.css`** (`.g-grupo`): el texto pasa de la tipografía mono pequeña a Montserrat 700, más grande
