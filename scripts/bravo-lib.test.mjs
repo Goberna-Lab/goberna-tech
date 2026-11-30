@@ -250,3 +250,23 @@ test("el sitemap incluye /blog/ sólo si hay algo indexable, y el artículo apun
   assert.match(h, /<a href="\/blog\/">Blog<\/a>/);
   assert.match(h, /class="g-art-volver" href="\/blog\/"/);
 });
+
+test("con medición, el consentimiento por defecto va ANTES que GA4/GTM/Pixel y todo arranca denegado", () => {
+  const seo = normalizarSeo({ ga4_id: "G-ABCD1234", meta_pixel_id: "123456789012345" });
+  const h = aplicarSeoDelSitio(PLANTILLA, seo, { base: BASE });
+  const consent = h.indexOf("gtag('consent','default'");
+  assert.ok(consent > 0, "debe haber un consent default");
+  assert.ok(consent < h.indexOf("gtag/js?id=G-ABCD1234"), "antes de cargar gtag.js");
+  assert.ok(consent < h.indexOf("fbq('init'"), "antes de iniciar el Pixel");
+  assert.match(h, /analytics_storage:ok\?'granted':'denied'/);
+  assert.match(h, /ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'/);
+  assert.match(h, /<html lang="es" data-medicion/);
+  // El Pixel arranca revocado salvo que la persona ya haya aceptado antes.
+  assert.match(h, /fbq\('consent','revoke'\)/);
+  assert.ok(h.indexOf("fbq('consent','revoke')") < h.indexOf("fbq('init'"));
+});
+
+test("sin medición no hay consentimiento ni marca data-medicion (el aviso de cookies no aparece)", () => {
+  const h = aplicarSeoDelSitio(PLANTILLA, normalizarSeo(null), { base: BASE });
+  assert.doesNotMatch(h, /consent|data-medicion|gt-cookies/);
+});
