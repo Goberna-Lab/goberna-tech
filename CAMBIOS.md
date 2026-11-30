@@ -1,5 +1,15 @@
 # Cambios
 
+## Listado de artículos en /blog/ (30/11/2026)
+
+Pedido: "crea el listado /blog/ con todos los artículos".
+
+- **`/blog/`** (`scripts/bravo-lib.mjs`, `paginaDeListado`): el build escribe `dist/blog/index.html` con TODOS los artículos publicados en Bravo, del más nuevo al
+  más viejo, con las mismas tarjetas de la portada, su propio título, descripción, canonical y JSON-LD (`CollectionPage`). Sin artículos avisa y no se deja indexar.
+- **«Ver todo»** de la portada ahora lleva a `/blog/`; la miga «Blog» y «← Volver al blog» de cada artículo también.
+- **`sitemap.xml`** incluye `/blog/` cuando hay algún artículo indexable.
+- Sin paginación: con muchos artículos conviene partirlo en páginas.
+
 ## Los artículos viven solo en Bravo (30/11/2026)
 
 Pedido: "esta publicación debe estar en Bravo y no en código".

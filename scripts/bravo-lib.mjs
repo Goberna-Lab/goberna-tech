@@ -250,7 +250,7 @@ export function paginaDeArticulo(plantilla, art, { base, siteName }) {
 
   const fecha = fechaLarga(art.published_at);
   const cuerpo = `      <article class="g-wrap g-art-in">
-        <nav class="g-art-ruta" aria-label="Ruta"><a href="/#blog">Blog</a><span aria-hidden="true">/</span><span>${esc(art.category || "Artículo")}</span></nav>
+        <nav class="g-art-ruta" aria-label="Ruta"><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>${esc(art.category || "Artículo")}</span></nav>
         <h1>${esc(art.title)}</h1>
         ${art.excerpt ? `<p class="g-art-bajada">${esc(art.excerpt)}</p>` : ""}
         <p class="g-post-meta"><img src="/isotipo.svg" alt="" width="20" height="20" /><span><b>Goberna Tech</b>${esc(art.category || "")}</span>${fecha ? `<time class="g-art-fecha" datetime="${esc(art.published_at)}">${esc(fecha)}</time>` : ""}</p>
@@ -260,8 +260,57 @@ export function paginaDeArticulo(plantilla, art, { base, siteName }) {
           <p><strong>¿Quieres llevar esto a tu gestión?</strong> Conversemos sobre tu estrategia.</p>
           <a class="g-btn g-btn-oro" href="/#contacto">Agenda una reunión</a>
         </aside>
-        <a class="g-art-volver" href="/#blog">← Volver al blog</a>
+        <a class="g-art-volver" href="/blog/">← Volver al blog</a>
       </article>`;
+  return reemplazarEntreMarcas(h, "articulo", cuerpo);
+}
+
+
+const INTRO_BLOG = "Explora artículos de opinión, análisis de actualidad y contenidos especializados en gobierno, política, innovación y liderazgo.";
+
+/** «Ver todo» de la portada: en el HTML de origen apunta a #blog (todavía sin listado); en el build pasa a /blog/. */
+export function activarVerTodo(html) {
+  return html.replace(/(<a class="g-btn g-btn-linea-oro" href=")#blog(" data-pendiente>)/, "$1/blog/$2");
+}
+
+/** /blog/: todos los artículos publicados, del más nuevo al más viejo (el orden que ya trae la API). */
+export function paginaDeListado(plantilla, articulos, { base, siteName }) {
+  const url = base + "blog/";
+  const titulo = `Blog | ${siteName}`;
+  let h = plantilla.replace(/href="#/g, 'href="/#');
+  h = ponerTitulo(h, titulo);
+  h = ponerMeta(h, "description", INTRO_BLOG);
+  h = ponerMeta(h, "robots", articulos.length ? "index, follow" : "noindex, follow");
+  h = ponerCanonical(h, url);
+  h = ponerMeta(h, "og:title", titulo);
+  h = ponerMeta(h, "og:description", INTRO_BLOG);
+  h = ponerMeta(h, "og:url", url);
+  h = ponerMeta(h, "twitter:title", titulo);
+  h = ponerMeta(h, "twitter:description", INTRO_BLOG);
+  h = antesDeCerrarHead(
+    h,
+    "    " +
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: titulo,
+        description: INTRO_BLOG,
+        url,
+        inLanguage: "es",
+        mainEntity: { "@type": "ItemList", itemListElement: articulos.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${base}blog/${a.slug}/`, name: a.title })) },
+      }),
+  );
+  h = h.replace(/<html lang="es"/, '<html lang="es" data-bravo-articulo');
+  h = h.replace(/<main id="home"/, '<main id="home" hidden');
+  h = h.replace(/<main id="articulo" class="g-pag g-art"[^>]*>/, '<main id="articulo" class="g-pag g-listado">');
+
+  const cuerpo = `      <div class="g-wrap">
+        <nav class="g-art-ruta" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+        <p class="g-kicker">Blog</p>
+        <h1>Artículos y análisis</h1>
+        <p class="g-pag-p">${esc(INTRO_BLOG)}</p>
+${articulos.length ? `        <div class="g-posts">\n${tarjetas(articulos)}\n        </div>` : `        <p class="g-pag-p">Todavía no hay artículos publicados.</p>`}
+      </div>`;
   return reemplazarEntreMarcas(h, "articulo", cuerpo);
 }
 
@@ -271,6 +320,8 @@ export function paginaDeArticulo(plantilla, art, { base, siteName }) {
 
 export function sitemapXml(base, articulos) {
   const urls = [`  <url><loc>${esc(base)}</loc></url>`];
+  const indexables = articulos.filter((a) => !a.noindex && slugValido(a.slug));
+  if (indexables.length) urls.push(`  <url><loc>${esc(base + "blog/")}</loc><lastmod>${String(indexables[0].published_at || "").slice(0, 10)}</lastmod></url>`);
   for (const a of articulos) {
     if (a.noindex || !slugValido(a.slug)) continue;
     const dia = String(a.published_at || "").slice(0, 10);

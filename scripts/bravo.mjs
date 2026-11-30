@@ -2,7 +2,7 @@
 //
 //   1. pide a Bravo el SEO del sitio (/v1/public/site-seo) y los artículos publicados (/v1/public/articles);
 //   2. aplica el SEO al <head> de la portada (si el cliente no cargó nada, queda lo escrito a mano);
-//   3. escribe una página real por artículo en dist/blog/<slug>/index.html, con su propio SEO;
+//   3. escribe el listado dist/blog/index.html y una página real por artículo en dist/blog/<slug>/index.html, con su propio SEO;
 //   4. reemplaza las tarjetas del blog de la portada, y genera sitemap.xml y robots.txt.
 //
 // Los artículos viven SOLO en Bravo. Si Bravo no responde al pedirlos, el build FALLA: un deploy que se publicara sin
@@ -18,6 +18,8 @@ import {
   aplicarSeoDelSitio,
   aplicarImagenPorDefecto,
   paginaDeArticulo,
+  paginaDeListado,
+  activarVerTodo,
   tarjetas,
   reemplazarEntreMarcas,
   sitemapXml,
@@ -84,9 +86,12 @@ if (seo.default_og_image_url) plantilla = aplicarImagenPorDefecto(plantilla, seo
 // Las páginas de artículo salen de la portada SIN las tarjetas nuevas: se parten de la misma plantilla.
 let portada = plantilla;
 if (articulos.length) portada = reemplazarEntreMarcas(portada, "posts", tarjetas(articulos.slice(0, MAX_TARJETAS)));
+portada = activarVerTodo(portada);
 writeFileSync(`${DIST}/index.html`, portada);
 
 // --- Artículos -----------------------------------------------------------------------------------------
+mkdirSync(`${DIST}/blog`, { recursive: true });
+writeFileSync(`${DIST}/blog/index.html`, paginaDeListado(plantilla, articulos, { base, siteName }));
 for (const art of articulos) {
   const carpeta = `${DIST}/blog/${art.slug}`;
   mkdirSync(carpeta, { recursive: true });
