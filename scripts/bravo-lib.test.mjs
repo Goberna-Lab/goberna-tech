@@ -10,6 +10,8 @@ import {
   aplicarSeoDelSitio,
   aplicarImagenPorDefecto,
   paginaDeArticulo,
+  paginaDeListado,
+  activarVerTodo,
   tarjetas,
   reemplazarEntreMarcas,
   sitemapXml,
@@ -210,4 +212,41 @@ test("sitemap incluye portada y artículos indexables; robots apunta al sitemap"
   assert.doesNotMatch(x, /oculto/);
   assert.match(robotsTxt(BASE), /Sitemap: https:\/\/gobernatech.com\/sitemap.xml/);
   assert.match(robotsTxt(BASE), /Disallow: \/panel\//);
+});
+
+test("paginaDeListado muestra todos los artículos, con su propio SEO y sin dejar de ser la misma página", () => {
+  const otro = { ...ART, slug: "segundo", title: "Segundo <artículo>", published_at: "2026-11-20T00:00:00.000Z" };
+  const h = paginaDeListado(PLANTILLA, [ART, otro], { base: BASE, siteName: "Goberna Tech" });
+  assert.match(h, /<title>Blog \| Goberna Tech<\/title>/);
+  assert.match(h, /rel="canonical" href="https:\/\/gobernatech.com\/blog\/"/);
+  assert.match(h, /name="robots" content="index, follow"/);
+  assert.match(h, /<html lang="es" data-bravo-articulo/);
+  assert.match(h, /<main id="articulo" class="g-pag g-listado">/);
+  assert.match(h, /href="\/blog\/ganaste-ahora-que\/"/);
+  assert.match(h, /href="\/blog\/segundo\/"/);
+  assert.match(h, /Segundo &lt;artículo&gt;/);
+  assert.ok(h.indexOf("ganaste-ahora-que") < h.indexOf("segundo/"), "mantiene el orden que manda Bravo");
+  assert.match(h, /"@type":"CollectionPage"/);
+  assert.match(h, /<main id="home" hidden/);
+  assert.doesNotMatch(h, /<article>viejo/);
+});
+
+test("paginaDeListado sin artículos avisa y no se deja indexar", () => {
+  const h = paginaDeListado(PLANTILLA, [], { base: BASE, siteName: "Goberna Tech" });
+  assert.match(h, /Todavía no hay artículos publicados/);
+  assert.match(h, /name="robots" content="noindex, follow"/);
+});
+
+test("activarVerTodo apunta «Ver todo» a /blog/ y no toca otra cosa", () => {
+  const html = '<a class="g-btn g-btn-linea-oro" href="#blog" data-pendiente>Ver todo</a><a href="#blog">Blog</a>';
+  assert.equal(activarVerTodo(html), '<a class="g-btn g-btn-linea-oro" href="/blog/" data-pendiente>Ver todo</a><a href="#blog">Blog</a>');
+});
+
+test("el sitemap incluye /blog/ sólo si hay algo indexable, y el artículo apunta al listado", () => {
+  assert.match(sitemapXml(BASE, [ART]), /<loc>https:\/\/gobernatech.com\/blog\/<\/loc><lastmod>2026-11-26<\/lastmod>/);
+  assert.doesNotMatch(sitemapXml(BASE, []), /\/blog\//);
+  assert.doesNotMatch(sitemapXml(BASE, [{ ...ART, noindex: true }]), /\/blog\//);
+  const h = paginaDeArticulo(PLANTILLA, ART, { base: BASE, siteName: "Goberna Tech" });
+  assert.match(h, /<a href="\/blog\/">Blog<\/a>/);
+  assert.match(h, /class="g-art-volver" href="\/blog\/"/);
 });

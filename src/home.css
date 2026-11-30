@@ -2052,7 +2052,8 @@ body:has(.g-hero.g-arrastrando) .g-cursor .g-cursor-aro {
   text-decoration: underline;
 }
 
-.g-art h1 {
+.g-art h1,
+.g-listado h1 {
   margin-top: clamp(18px, 1.8vw, 30px);
   font-size: clamp(2rem, 3.6vw, 3.6rem);
   font-weight: 700;
@@ -2098,6 +2099,17 @@ body:has(.g-hero.g-arrastrando) .g-cursor .g-cursor-aro {
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
+}
+
+/* /blog/: el listado de todos los artículos. Las tarjetas son blancas, con texto oscuro, también sobre la página oscura. */
+.g-listado h1 {
+  margin-top: clamp(14px, 1.4vw, 24px);
+}
+.g-listado .g-art-ruta {
+  margin-bottom: clamp(22px, 2.4vw, 40px);
+}
+.g-listado .g-post {
+  color: var(--g-tinta);
 }
 
 /* Lo que trae el editor de Bravo: listas, citas, enlaces, imágenes y la portada del artículo. */
