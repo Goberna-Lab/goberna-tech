@@ -1,5 +1,17 @@
 # Cambios
 
+## Los artículos viven solo en Bravo (30/11/2026)
+
+Pedido: "esta publicación debe estar en Bravo y no en código".
+
+- **«Ganaste, ¿ahora qué?»** ya está publicado en Bravo (gobernatech.com/panel/) y se sirve en `/blog/ganaste-ahora-que/`. Se quitó del repo: el
+  texto escrito a mano en `index.html`, las tarjetas de ejemplo del blog y el artículo de `content/seed.json` (que queda solo con el SEO de respaldo).
+- **Si Bravo no responde al pedir los artículos, el build falla** (3 intentos): el deploy se cancela y el sitio anterior sigue en pie, en vez de
+  publicar uno sin blog. `BRAVO_OFFLINE=1` lo permite para trabajar sin red (el blog sale vacío).
+- **El enlace viejo** `/#ganaste-ahora-que` redirige a `/blog/ganaste-ahora-que/`.
+- **«Publicar» en Bravo ahora deploya gobernatech.com:** el tenant disparaba `deploy.yml` (la copia de GitHub Pages) y pasó a `deploy-vps2.yml`.
+- En `npm run dev` y en GitHub Pages el blog sale vacío a propósito.
+
 ## Bravo: artículos, formulario y SEO desde el panel (30/11/2026)
 
 Pedido: vincular la web con Bravo (publicar artículos, guardar los datos del formulario, ver y manejar SEO y metadatos), como las demás webs del grupo.

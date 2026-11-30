@@ -5,9 +5,9 @@
 //   3. escribe una página real por artículo en dist/blog/<slug>/index.html, con su propio SEO;
 //   4. reemplaza las tarjetas del blog de la portada, y genera sitemap.xml y robots.txt.
 //
-// Si Bravo no responde (o no tiene artículos), usa content/seed.json y SIGUE: el sitio nunca se rompe porque
-// Bravo esté caído. Eso sí, avisa fuerte (annotation de GitHub Actions) para que un deploy verde no esconda
-// que se publicó el respaldo en vez del contenido vivo.
+// Los artículos viven SOLO en Bravo. Si Bravo no responde al pedirlos, el build FALLA: un deploy que se publicara sin
+// blog pisaría el sitio bueno con uno peor, y fallar deja el anterior en pie. (BRAVO_OFFLINE=1 lo permite, para trabajar
+// sin red: el blog sale vacío.) El SEO sí degrada: sin él el sitio queda con lo escrito a mano en index.html.
 //
 // Variables: BRAVO_API (default https://bravo.goberna.us) · BRAVO_TENANT (default gobernatech) · VITE_SITIO.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
@@ -31,21 +31,28 @@ const MAX_TARJETAS = 3;
 
 const aviso = (msg) => console.warn(process.env.GITHUB_ACTIONS ? `::warning title=Bravo::${msg}` : `[bravo] ${msg}`);
 
+// Tres intentos: un timeout suelto de la red no tiene que tumbar un deploy.
 async function pedir(ruta) {
-  try {
-    const res = await fetch(`${API}${ruta}`, { signal: AbortSignal.timeout(10_000), headers: { accept: "application/json" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    aviso(`No se pudo leer ${ruta}: ${err.message}`);
-    return null;
+  let ultimo;
+  for (let intento = 1; intento <= 3; intento++) {
+    try {
+      const res = await fetch(`${API}${ruta}`, { signal: AbortSignal.timeout(10_000), headers: { accept: "application/json" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      ultimo = err;
+      if (intento < 3) await new Promise((r) => setTimeout(r, 2000 * intento));
+    }
   }
+  aviso(`No se pudo leer ${ruta}: ${ultimo.message}`);
+  return null;
 }
 
 if (!existsSync(`${DIST}/index.html`)) {
   console.error("No hay dist/index.html: corre `vite build` antes.");
   process.exit(1);
 }
+// content/seed.json: sólo el SEO de respaldo, sin artículos.
 const seed = JSON.parse(readFileSync("content/seed.json", "utf8"));
 
 // --- Datos ---------------------------------------------------------------------------------------------
@@ -54,13 +61,12 @@ const seoVivo = await pedir(`/v1/public/site-seo?tenant=${t}`);
 const articulosVivos = await pedir(`/v1/public/articles?tenant=${t}&status=published`);
 
 const seo = normalizarSeo(seoVivo ?? seed.seo);
-let articulos = Array.isArray(articulosVivos) ? articulosVivos : null;
-let origen = "Bravo";
-if (!articulos || articulos.length === 0) {
-  aviso(articulos ? "Bravo no tiene artículos publicados todavía; se usa content/seed.json." : "Se usa content/seed.json en lugar de los artículos de Bravo.");
-  articulos = seed.articles;
-  origen = "seed";
+if (!Array.isArray(articulosVivos) && process.env.BRAVO_OFFLINE !== "1") {
+  console.error("Bravo no respondió con los artículos: se cancela el build para no publicar un sitio sin blog. (BRAVO_OFFLINE=1 para trabajar sin red.)");
+  process.exit(1);
 }
+let articulos = Array.isArray(articulosVivos) ? articulosVivos : [];
+const origen = Array.isArray(articulosVivos) ? "Bravo" : "sin red (BRAVO_OFFLINE)";
 articulos = articulos.filter((a) => {
   if (slugValido(a.slug) && a.title) return true;
   aviso(`Artículo descartado por slug o título inválido: ${JSON.stringify(a.slug)}`);
