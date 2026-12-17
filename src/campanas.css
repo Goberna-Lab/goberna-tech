@@ -4,7 +4,7 @@
 :root {
   --noche: #020617;
   --oro: #c9a46e;
-  --oro-vivo: #f5af31; /* dorado tecnológico del manual: solo en «2027» y el lema */
+  --oro-vivo: #f5af31; /* dorado tecnológico del manual: el «TECH» del logo */
   --tinta: #0c1426;
   --texto: #c7d0e1;
   --sans: "Catamaran", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -68,7 +68,7 @@ a {
 .cg-main {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 96px);
   align-items: center;
   width: 100%;
@@ -77,104 +77,26 @@ a {
   padding: clamp(16px, 3vw, 48px) var(--lado) clamp(48px, 6vw, 96px);
 }
 
-.cg-kicker {
-  color: var(--oro);
-  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.cg-hero h1 {
-  margin-top: clamp(10px, 1.4vw, 20px);
-  font-family: var(--titulo);
-  font-weight: 700;
-  line-height: 0.95;
-  text-transform: uppercase;
-}
-
-.cg-t1 {
+/* El flyer, tal cual: cuadrado, con borde fino y sombra para que no se pegue al fondo. */
+.cg-flyer {
   display: block;
-  max-width: 9em;
-  padding-top: 0.12em; /* el recorte del degradado (background-clip) cortaba la tilde de la Ñ */
-  font-size: clamp(2.3rem, 5.4vw, 5.6rem);
-  letter-spacing: -0.01em;
-  background: linear-gradient(180deg, #ffffff 30%, #c9d3e3);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.cg-t2 {
-  display: block;
-  margin-top: 0.04em;
-  font-size: clamp(4.4rem, 11vw, 11.5rem);
-  letter-spacing: -0.02em;
-  background: linear-gradient(180deg, #ffe7a8 0%, var(--oro-vivo) 45%, #b9792a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 10px 40px rgba(245, 175, 49, 0.25));
-}
-
-.cg-lema {
-  display: inline-block;
-  margin-top: clamp(18px, 2.4vw, 32px);
-  color: var(--texto);
-  font-size: clamp(1.05rem, 1.5vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-/* «Asegurar la victoria» en el recuadro de filete dorado del flyer. */
-.cg-lema strong {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 0.12em 0.5em;
-  border: 1.5px solid var(--oro-vivo);
-  color: var(--oro-vivo);
-  font-family: var(--titulo);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-.cg-datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(18px, 2.6vw, 44px);
-  margin-top: clamp(26px, 3.4vw, 48px);
-  list-style: none;
-}
-
-.cg-datos li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.cg-datos svg {
-  flex: none;
-  width: clamp(30px, 2.6vw, 40px);
+  width: 100%;
+  max-width: 680px;
   height: auto;
-  fill: none;
-  stroke: var(--oro-vivo);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: clamp(12px, 1.4vw, 22px);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px -20px rgba(38, 72, 128, 0.7);
 }
 
-.cg-datos span {
-  display: flex;
-  flex-direction: column;
-  font: 700 clamp(1.1rem, 1.5vw, 1.5rem) / 1.05 var(--titulo);
-}
-
-.cg-datos small {
-  color: var(--texto);
-  font: 500 0.62em / 1.3 var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Solo para buscadores y lectores de pantalla. */
+.cg-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ───────── Caja de inscripción (vidrio oscuro) ───────── */
