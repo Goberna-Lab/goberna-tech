@@ -89,6 +89,11 @@ if (articulos.length) portada = reemplazarEntreMarcas(portada, "posts", tarjetas
 portada = activarVerTodo(portada);
 writeFileSync(`${DIST}/index.html`, portada);
 
+// --- Páginas sueltas: la misma medición (GA4/GTM/Pixel con Consent Mode) y datos del sitio, con su propio título y SEO ---------
+for (const pagina of [`${DIST}/campañas-2027/index.html`]) {
+  if (existsSync(pagina)) writeFileSync(pagina, aplicarSeoDelSitio(readFileSync(pagina, "utf8"), seo, { base }));
+}
+
 // --- Artículos -----------------------------------------------------------------------------------------
 mkdirSync(`${DIST}/blog`, { recursive: true });
 writeFileSync(`${DIST}/blog/index.html`, paginaDeListado(plantilla, articulos, { base, siteName }));

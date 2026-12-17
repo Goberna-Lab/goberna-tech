@@ -1,5 +1,17 @@
 # Cambios
 
+## Campañas Ganadoras 2027: página de inscripción (17/12/2026)
+
+Pedido: formulario de inscripción al webinar del flyer «Campañas Ganadoras 2027» en gobernatech.com/campañas-2027, con las respuestas en Bravo.
+
+- **`/campañas-2027/`** (`campañas-2027/index.html`, `src/campanas.js`, `src/campanas.css`): nombre y apellido, país, cargo y jurisdicción a la que
+  postula, teléfono y correo. `/campanas-2027/` (sin eñe) redirige a ella.
+- **Bravo:** cada inscripción entra al panel del tenant `gobernatech` con `formulario: campanas-2027`; país, cargo y jurisdicción van en los datos extra y
+  el mensaje los resume. Bravo no cambió (ya acepta campos libres). El envío se comparte con la portada en `src/bravo-contacto.js`.
+- **Medición:** la misma de la portada (GA4 con Consent Mode) y la conversión `generate_lead` con `form_id: campanas-2027`.
+- Pendiente: confirmar el día (el flyer dice «Sábado 28 DIC», pero el 28/12/2026 es lunes; la página dice solo «28 DIC») y la zona horaria de las 4:00 PM;
+  la foto del expositor y el diseño del flyer; el aviso de cookies en esta página; agregarla al sitemap.
+
 ## Aviso de cookies (30/11/2026)
 
 Pedido: "agrega el aviso de cookies" (GA4 ya estaba activo, sin consentimiento).

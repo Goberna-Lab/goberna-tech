@@ -22,6 +22,7 @@ import { montarCursor } from "./cursor.js";
 import { montarCredo } from "./credo.js";
 import { montarEfectos } from "./efectos.js";
 import { montarCookies } from "./cookies.js";
+import { enviarLead, WSP_VENTAS } from "./bravo-contacto.js";
 
 const $ = (s) => document.querySelector(s);
 document.documentElement.classList.add("js");
@@ -255,13 +256,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-interes]");
   if (a) $('#contact-form [name="interes"]').value = a.dataset.interes;
 });
-// Los datos van a Bravo, el panel de Goberna, igual que en el Foro de Estado. El tenant "gobernatech" tiene que
-// existir en Bravo (npm run create-tenant -w @goberna/bravo-api -- gobernatech "Goberna Tech"); si no, Bravo
-// responde 404 y la persona ve el aviso de error con el enlace a WhatsApp.
-const BRAVO_CONTACTO = "https://bravo.goberna.us/v1/public/contact";
-const BRAVO_TENANT = "gobernatech"; // el mismo de index.html (track.js) y de scripts/bravo.mjs
-const WSP_VENTAS = "https://wa.me/51907772155";
-
+// Los datos van a Bravo, el panel de Goberna, igual que en el Foro de Estado (src/bravo-contacto.js).
 $("#contact-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target;
@@ -278,12 +273,7 @@ $("#contact-form").addEventListener("submit", async (e) => {
     return;
   }
   const v = (nombre) => form.elements[nombre].value.trim();
-  // Recorrido de la visita (UTM, dispositivo, scroll, con qué botón abrió el formulario): lo expone track.js y viaja
-  // pegado al lead. Se pide AL ENVIAR, no antes. Primero va el contexto, para que ningún campo del formulario se pise.
-  const contexto = (typeof window.bravoContexto === "function" && window.bravoContexto()) || {};
   const datos = {
-    ...contexto,
-    tenant: BRAVO_TENANT,
     name: `${v("nombre")} ${v("apellido")}`,
     email: v("correo"),
     phone: v("whatsapp"),
@@ -298,17 +288,8 @@ $("#contact-form").addEventListener("submit", async (e) => {
   boton.disabled = true;
   boton.textContent = "Enviando…";
   try {
-    const res = await fetch(BRAVO_CONTACTO, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(datos),
-    });
-    if (!res.ok) throw new Error(`Bravo respondió ${res.status}`);
-    // Conversión: solo cuando Bravo confirmó que guardó el lead. `generate_lead` es el evento recomendado de GA4 para esto (en GA4 se
-    // marca como evento clave). Sin datos personales: ni nombre, ni correo, ni teléfono; solo qué servicio miraba. `gtag` y `fbq` solo
-    // existen si el cliente cargó su ID de GA4 / Meta Pixel en Bravo (Ajustes → SEO y medición); si no, no pasa nada.
-    if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { form_id: "contact-form", interes: datos.interes || "general" });
-    if (typeof window.fbq === "function") window.fbq("track", "Lead");
+    // La conversión (generate_lead en GA4, Lead en Meta) sale solo cuando Bravo confirmó que guardó el lead, con qué servicio miraba.
+    await enviarLead(datos, { formId: "contact-form", interes: datos.interes });
     form.reset();
     form.elements.interes.value = "";
     avisar(`Gracias, ${datos.nombre}. Recibimos tu solicitud y te escribiremos pronto.`, false);
