@@ -16,13 +16,15 @@
     <meta property="og:title" content="Campañas Ganadoras 2027 | Goberna Tech" />
     <meta property="og:description" content="Conoce las herramientas para asegurar la victoria. Webinar gratuito por Zoom." />
     <meta property="og:url" content="%VITE_SITIO%campa%C3%B1as-2027/" />
-    <meta property="og:image" content="%VITE_SITIO%img/campanas-2027-flyer.jpg?v=1" />
-    <meta property="og:image:width" content="1080" />
-    <meta property="og:image:height" content="1080" />
+    <meta property="og:image" content="%VITE_SITIO%img/campanas-2027-flyer.jpg?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#020617" />
     <link rel="apple-touch-icon" href="%VITE_SITIO%apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/isotipo.svg" />
+    <!-- Antes de pintar: con JavaScript, lo que entra animado arranca oculto (src/campanas.css, «Entrada»). -->
+    <script>document.documentElement.classList.add("js")</script>
     <script src="https://bravo.goberna.us/v1/public/track.js" data-tenant="gobernatech" defer></script>
   </head>
   <body class="cg">
@@ -31,16 +33,18 @@
     </header>
 
     <main class="cg-main">
-      <!-- El flyer del evento, tal cual (public/img/campanas-2027-flyer.webp, 1080 × 1080). El título queda para los buscadores y
-           lectores de pantalla; los datos del evento están en el texto alternativo. OJO: el flyer dice «Sábado 28 DIC», pero el
-           28/12/2026 es lunes. -->
+      <!-- El flyer del evento, tal cual (public/img/campanas-2027-flyer.webp, 1200 × 1200, versión del 17/12/2026: lunes 28 DIC). El
+           título queda para los buscadores y lectores de pantalla; los datos del evento están en el texto alternativo. El marco
+           lleva el destello que lo cruza al entrar (src/campanas.css, «Entrada»). -->
       <section class="cg-hero" aria-labelledby="cg-t">
         <h1 id="cg-t" class="cg-oculto">Campañas Ganadoras 2027</h1>
-        <img class="cg-flyer cg-rev" src="/img/campanas-2027-flyer.webp" width="1080" height="1080" fetchpriority="high"
-          alt="Campañas Ganadoras 2027. Conoce las herramientas para asegurar la victoria. Sábado 28 de diciembre, 4:00 PM, modalidad virtual por Zoom. Goberna Tech." />
+        <figure class="cg-flyer-marco">
+          <img class="cg-flyer" src="/img/campanas-2027-flyer.webp" width="1200" height="1200" fetchpriority="high"
+            alt="Campañas Ganadoras 2027. Conoce las herramientas para asegurar la victoria. Lunes 28 de diciembre, 4:00 PM, modalidad virtual por Zoom. Goberna Tech." />
+        </figure>
       </section>
 
-      <section class="cg-caja cg-rev" aria-labelledby="cg-form-t">
+      <section class="cg-caja" aria-labelledby="cg-form-t">
         <h2 id="cg-form-t">Inscríbete</h2>
         <p class="cg-caja-p">Déjanos tus datos y te enviamos el enlace de Zoom.</p>
         <form id="cg-form" novalidate>
@@ -67,6 +71,9 @@
           </div>
           <div class="cg-cf">
             <label for="cg-cargo">Cargo al que postula</label>
+            <!-- Con México o Guatemala, los cargos de ese país en un desplegable (src/campanas.js, CARGOS); con «Otro cargo» o con
+                 otro país, el campo de texto. El que no se usa queda oculto y desactivado (no se valida ni se envía). -->
+            <select id="cg-cargo-lista" name="cargo_lista" required hidden disabled></select>
             <input id="cg-cargo" name="cargo" type="text" list="cg-cargos" placeholder="Ej.: Alcalde, Diputado" required />
             <datalist id="cg-cargos">
               <option value="Presidente municipal"></option>

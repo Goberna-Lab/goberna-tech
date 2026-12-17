@@ -9,8 +9,12 @@ Pedido: formulario de inscripción al webinar del flyer «Campañas Ganadoras 20
 - **Bravo:** cada inscripción entra al panel del tenant `gobernatech` con `formulario: campanas-2027`; país, cargo y jurisdicción van en los datos extra y
   el mensaje los resume. Bravo no cambió (ya acepta campos libres). El envío se comparte con la portada en `src/bravo-contacto.js`.
 - **Medición:** la misma de la portada (GA4 con Consent Mode) y la conversión `generate_lead` con `form_id: campanas-2027`.
-- Pendiente: confirmar el día (el flyer dice «Sábado 28 DIC», pero el 28/12/2026 es lunes; la página dice solo «28 DIC») y la zona horaria de las 4:00 PM;
-  la foto del expositor y el diseño del flyer; el aviso de cookies en esta página; agregarla al sitemap.
+- **El flyer, tal cual** a la izquierda (arriba en celular); también es la imagen al compartir, también desde `/campanas-2027/`. Versión del
+  17/12/2026: «Lunes 28 DIC» (la primera decía sábado por error).
+- **Cargo según el país:** con México o Guatemala, un desplegable con los cargos de ese país (lista del equipo, `CARGOS` en `src/campanas.js`) y
+  «Otro cargo» para escribirlo; con otro país, campo de texto.
+- **Entrada:** el flyer se revela (desenfocado y oscuro → nítido) y lo cruza un destello; la tarjeta sube y los campos entran uno tras otro.
+- Pendiente: la zona horaria de las 4:00 PM; el aviso de cookies en esta página; agregarla al sitemap.
 
 ## Aviso de cookies (30/11/2026)
 
