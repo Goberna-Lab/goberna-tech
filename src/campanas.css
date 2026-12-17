@@ -77,16 +77,21 @@ a {
   padding: clamp(16px, 3vw, 48px) var(--lado) clamp(48px, 6vw, 96px);
 }
 
-/* El flyer, tal cual: cuadrado, con borde fino y sombra para que no se pegue al fondo. */
-.cg-flyer {
-  display: block;
-  width: 100%;
+/* El flyer, tal cual: cuadrado, con borde fino y sombra para que no se pegue al fondo. El marco recorta el destello de entrada. */
+.cg-flyer-marco {
+  position: relative;
   max-width: 680px;
-  height: auto;
   margin: 0 auto;
+  overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: clamp(12px, 1.4vw, 22px);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px -20px rgba(38, 72, 128, 0.7);
+}
+
+.cg-flyer {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Solo para buscadores y lectores de pantalla. */
@@ -257,21 +262,124 @@ a {
   font-size: 0.85rem;
 }
 
-/* ───────── Entrada ───────── */
+/* ───────── Entrada ─────────
+   Arranca cuando el flyer ya está listo para pintarse (src/campanas.js pone .cg-listo en el body), con el lenguaje de la portada:
+   · la barra baja apenas;
+   · el flyer se revela como las fotos del sitio (desenfocado y oscuro → nítido, acomodándose) y después lo cruza un destello;
+   · la tarjeta sube y sus campos entran uno tras otro (--i, que pone campanas.js).
+   Sin JavaScript o con «reducir movimiento», todo se ve quieto desde el comienzo. */
 
-.js .cg-rev {
+.js .cg-bar,
+.js .cg-flyer-marco,
+.js .cg-caja,
+.js .cg-caja > :not(form),
+.js #cg-form > * {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s ease var(--d, 0ms), transform 0.9s var(--curva) var(--d, 0ms);
 }
 
-.js .cg-listo .cg-rev {
-  opacity: 1;
-  transform: none;
+.cg-listo .cg-bar {
+  animation: cg-baja 0.8s var(--curva) both;
+}
+
+.cg-listo .cg-flyer-marco {
+  animation: cg-revela 1.4s cubic-bezier(0.16, 0.84, 0.24, 1) 0.1s both;
+}
+
+/* El destello: una franja de luz en diagonal que cruza el flyer una vez. */
+.cg-flyer-marco::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 190, 0.28) 45%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 236, 190, 0.28) 55%, transparent);
+  transform: translateX(-160%) skewX(-12deg);
+  pointer-events: none;
+}
+
+.cg-listo .cg-flyer-marco::after {
+  animation: cg-destello 1.3s ease-in-out 1.25s both;
+}
+
+.cg-listo .cg-caja {
+  animation: cg-sube 0.9s var(--curva) 0.2s both;
+}
+
+.cg-listo .cg-caja > :not(form),
+.cg-listo #cg-form > * {
+  animation: cg-sube-corto 0.7s var(--curva) calc(0.45s + var(--i, 0) * 60ms) both;
+}
+
+/* El aviso de enviado / error aparece después, cuando se envía: entra al momento, sin esperar su turno. */
+.cg-listo #cg-form > .cg-aviso {
+  animation: cg-sube-corto 0.4s var(--curva) both;
+}
+
+@keyframes cg-baja {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cg-revela {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(8px) brightness(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cg-destello {
+  to {
+    transform: translateX(330%) skewX(-12deg);
+  }
+}
+
+@keyframes cg-sube {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cg-sube-corto {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .cg-rev,
+  .js .cg-bar,
+  .js .cg-flyer-marco,
+  .js .cg-caja,
+  .js .cg-caja > :not(form),
+  .js #cg-form > * {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .cg-flyer-marco::after {
+    display: none;
+  }
+
   .cg-enviar {
     transition: none;
   }
