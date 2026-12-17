@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 
-execSync("npx vite build", { stdio: "inherit" });
+execSync("npx vite build", { stdio: "inherit", env: { ...process.env, SOLO_PORTADA: "1" } });
 
 let html = readFileSync("dist/index.html", "utf8");
 const dataUri = (file) => `data:image/svg+xml;base64,${readFileSync(file).toString("base64")}`;

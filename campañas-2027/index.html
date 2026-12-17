@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campañas Ganadoras 2027 | Goberna Tech</title>
+    <meta name="description" content="Webinar de Goberna Tech: conoce las herramientas para asegurar la victoria en las campañas 2027. Inscríbete gratis." />
+    <meta name="robots" content="index, follow" />
+    <!-- Página de inscripción al webinar Campañas Ganadoras 2027 (pedido del 17/12/2026, según el flyer del evento). Los
+         datos van a Bravo (src/campanas.js → src/bravo-contacto.js) y se ven en el panel con «formulario: campanas-2027».
+         La ruta lleva eñe: el archivo vive en la carpeta campañas-2027/ y /campanas-2027/ redirige aquí. -->
+    <link rel="canonical" href="%VITE_SITIO%campa%C3%B1as-2027/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Goberna Tech" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content="Campañas Ganadoras 2027 | Goberna Tech" />
+    <meta property="og:description" content="Conoce las herramientas para asegurar la victoria. Webinar gratuito por Zoom." />
+    <meta property="og:url" content="%VITE_SITIO%campa%C3%B1as-2027/" />
+    <meta property="og:image" content="%VITE_SITIO%og-imagen.jpg?v=4" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#020617" />
+    <link rel="apple-touch-icon" href="%VITE_SITIO%apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/isotipo.svg" />
+    <script src="https://bravo.goberna.us/v1/public/track.js" data-tenant="gobernatech" defer></script>
+  </head>
+  <body class="cg">
+    <header class="cg-bar">
+      <a class="cg-logo" href="/" aria-label="Goberna Tech, ir al inicio"><span>GOBERNA</span> <span class="cg-oro">TECH</span></a>
+    </header>
+
+    <main class="cg-main">
+      <section class="cg-hero" aria-labelledby="cg-t">
+        <p class="cg-kicker cg-rev">Webinar gratuito</p>
+        <h1 id="cg-t" class="cg-rev">
+          <span class="cg-t1">Campañas ganadoras</span>
+          <span class="cg-t2">2027</span>
+        </h1>
+        <p class="cg-lema cg-rev">Conoce las herramientas para <strong>asegurar la victoria</strong></p>
+        <!-- Datos del evento según el flyer. OJO: el flyer dice «Sábado 28 DIC», pero el 28/12/2026 es lunes; hasta
+             confirmarlo va sin día de la semana. La hora no dice zona horaria. -->
+        <ul class="cg-datos cg-rev">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span><small>Fecha</small>28 DIC</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span><small>Hora</small>4:00 PM</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg>
+            <span><small>Modalidad virtual</small>Zoom</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cg-caja cg-rev" aria-labelledby="cg-form-t">
+        <h2 id="cg-form-t">Inscríbete</h2>
+        <p class="cg-caja-p">Déjanos tus datos y te enviamos el enlace de Zoom.</p>
+        <form id="cg-form" novalidate>
+          <!-- Trampa para bots: las personas no lo ven ni lo llenan. -->
+          <input class="cg-trampa" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="cg-cf cg-ancho">
+            <label for="cg-nombre">Nombre y apellido</label>
+            <input id="cg-nombre" name="nombre" type="text" autocomplete="name" required />
+          </div>
+          <div class="cg-cf">
+            <label for="cg-pais">País</label>
+            <select id="cg-pais" name="pais" required>
+              <option value="" selected disabled>Elige tu país</option>
+              <option data-codigo="52">México</option>
+              <option data-codigo="502">Guatemala</option>
+              <option data-codigo="51">Perú</option>
+              <option data-codigo="57">Colombia</option>
+              <option data-codigo="593">Ecuador</option>
+              <option data-codigo="591">Bolivia</option>
+              <option data-codigo="56">Chile</option>
+              <option data-codigo="54">Argentina</option>
+              <option data-codigo="">Otro</option>
+            </select>
+          </div>
+          <div class="cg-cf">
+            <label for="cg-cargo">Cargo al que postula</label>
+            <input id="cg-cargo" name="cargo" type="text" list="cg-cargos" placeholder="Ej.: Alcalde, Diputado" required />
+            <datalist id="cg-cargos">
+              <option value="Presidente municipal"></option>
+              <option value="Alcalde"></option>
+              <option value="Gobernador"></option>
+              <option value="Diputado"></option>
+              <option value="Senador"></option>
+              <option value="Regidor"></option>
+            </datalist>
+          </div>
+          <div class="cg-cf cg-ancho">
+            <label for="cg-jurisdiccion">Jurisdicción a la que postula</label>
+            <input id="cg-jurisdiccion" name="jurisdiccion" type="text" placeholder="Municipio, distrito, estado o región" required />
+          </div>
+          <div class="cg-cf">
+            <label for="cg-telefono">Número de teléfono</label>
+            <input id="cg-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required />
+          </div>
+          <div class="cg-cf">
+            <label for="cg-correo">Correo electrónico</label>
+            <input id="cg-correo" name="correo" type="email" autocomplete="email" required />
+          </div>
+          <button class="cg-enviar cg-ancho" type="submit">Quiero inscribirme</button>
+          <p class="cg-nota cg-ancho">Al enviar aceptas ser contactado por el equipo de Goberna Tech.</p>
+          <p class="cg-aviso cg-ancho" role="status" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="cg-pie">© <span id="year"></span> Goberna Tech · <a href="/">gobernatech.com</a></footer>
+
+    <script type="module" src="/src/campanas.js"></script>
+  </body>
+</html>
