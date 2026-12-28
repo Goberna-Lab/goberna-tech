@@ -10,11 +10,11 @@ Pedido: formulario de inscripción al webinar del flyer «Campañas Ganadoras 20
   el mensaje los resume. Bravo no cambió (ya acepta campos libres). El envío se comparte con la portada en `src/bravo-contacto.js`.
 - **Medición:** la misma de la portada (GA4 con Consent Mode) y la conversión `generate_lead` con `form_id: campanas-2027`.
 - **El flyer, tal cual** a la izquierda (arriba en celular); también es la imagen al compartir, también desde `/campanas-2027/`. Versión del
-  17/12/2026: «Lunes 28 DIC» (la primera decía sábado por error).
+  28/12/2026: «Viernes 8 ENE, 6:00 PM GMT-6» (la anterior, del 17/12, decía «Lunes 28 DIC, 4:00 PM»).
 - **Cargo según el país:** con México o Guatemala, un desplegable con los cargos de ese país (lista del equipo, `CARGOS` en `src/campanas.js`) y
   «Otro cargo» para escribirlo; con otro país, campo de texto.
 - **Entrada:** el flyer se revela (desenfocado y oscuro → nítido) y lo cruza un destello; la tarjeta sube y los campos entran uno tras otro.
-- Pendiente: la zona horaria de las 4:00 PM; el aviso de cookies en esta página; agregarla al sitemap.
+- Pendiente: el flyer dice «MODALIDAD VITUAL» (falta la R, viene así de diseño); el aviso de cookies en esta página; agregarla al sitemap.
 
 ## Aviso de cookies (30/11/2026)
 
