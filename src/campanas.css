@@ -262,6 +262,82 @@ a {
   font-size: 0.85rem;
 }
 
+/* ───────── WhatsApp flotante ─────────
+   El globo de WhatsApp, con su punta, y detrás una cinta más baja con el texto. Entra el círculo con un rebote y después la
+   cinta sale de atrás como cortinilla, de derecha a izquierda. En celular se vuelve a guardar a los segundos, para no tapar el
+   formulario. */
+
+.cg-wsp {
+  --circulo: 58px;
+  position: fixed;
+  right: clamp(16px, 2vw, 32px);
+  bottom: calc(clamp(16px, 2vw, 32px) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font: 700 0.95rem/1 var(--titulo);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* El propio logo es el botón: sin círculo aparte. El fondo del globo es opaco para que no se trasluzca la cinta de atrás. */
+.cg-wsp svg {
+  position: relative;
+  flex: none;
+  width: var(--circulo);
+  height: var(--circulo);
+  overflow: visible; /* que nada recorte la punta */
+  border-radius: 50%; /* solo da forma al contorno del foco */
+  fill: #25d366;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+}
+
+.cg-wsp-fondo {
+  fill: #0d2f2d;
+  transition: fill 0.2s ease;
+}
+
+/* La cinta: crece desde medio círculo (escondida) hasta su ancho y recorta el texto, que está pegado a la derecha. */
+.cg-wsp-texto {
+  display: flex;
+  justify-content: flex-end;
+  height: 44px;
+  margin-right: calc(var(--circulo) / -2);
+  overflow: hidden;
+  border: 1px solid rgba(37, 211, 102, 0.6);
+  border-right: 0;
+  border-radius: 22px 0 0 22px;
+  background: rgba(13, 47, 45, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease;
+}
+
+.cg-wsp-texto > span {
+  flex: none;
+  padding: 0 calc(var(--circulo) / 2 + 14px) 0 22px;
+  line-height: 42px;
+}
+
+.cg-wsp:hover .cg-wsp-fondo {
+  fill: #14493f;
+}
+
+.cg-wsp:hover .cg-wsp-texto {
+  background: rgba(20, 73, 63, 0.94);
+}
+
+.cg-wsp:focus-visible {
+  outline: none;
+}
+
+.cg-wsp:focus-visible svg {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 /* ───────── Entrada ─────────
    Arranca cuando el flyer ya está listo para pintarse (src/campanas.js pone .cg-listo en el body), con el lenguaje de la portada:
    · la barra baja apenas;
@@ -273,7 +349,8 @@ a {
 .js .cg-flyer-marco,
 .js .cg-caja,
 .js .cg-caja > :not(form),
-.js #cg-form > * {
+.js #cg-form > *,
+.js .cg-wsp {
   opacity: 0;
 }
 
@@ -312,6 +389,34 @@ a {
 /* El aviso de enviado / error aparece después, cuando se envía: entra al momento, sin esperar su turno. */
 .cg-listo #cg-form > .cg-aviso {
   animation: cg-sube-corto 0.4s var(--curva) both;
+}
+
+.cg-listo .cg-wsp {
+  animation: cg-salta 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s both;
+}
+
+.cg-listo .cg-wsp-texto {
+  animation: cg-cortinilla 0.8s var(--curva) 2.2s both;
+}
+
+@keyframes cg-salta {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cg-cortinilla {
+  from {
+    max-width: calc(var(--circulo) / 2);
+  }
+  to {
+    max-width: 230px;
+  }
 }
 
 @keyframes cg-baja {
@@ -371,16 +476,23 @@ a {
   .js .cg-flyer-marco,
   .js .cg-caja,
   .js .cg-caja > :not(form),
-  .js #cg-form > * {
+  .js #cg-form > *,
+  .js .cg-wsp {
     opacity: 1;
     animation: none !important;
+  }
+
+  .cg-listo .cg-wsp-texto {
+    animation: none;
   }
 
   .cg-flyer-marco::after {
     display: none;
   }
 
-  .cg-enviar {
+  .cg-enviar,
+  .cg-wsp-fondo,
+  .cg-wsp-texto {
     transition: none;
   }
 }
@@ -396,5 +508,28 @@ a {
 @media (max-width: 560px) {
   #cg-form {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Celular: el texto se muestra unos segundos y queda solo el ícono. */
+@media (max-width: 560px) {
+  .cg-wsp {
+    --circulo: 54px;
+  }
+
+  .cg-listo .cg-wsp-texto {
+    animation: cg-cortinilla 0.8s var(--curva) 2.2s both, cg-guarda 0.6s var(--curva) 7s forwards;
+  }
+
+  @keyframes cg-guarda {
+    to {
+      max-width: calc(var(--circulo) / 2);
+    }
+  }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .cg-listo .cg-wsp-texto {
+    display: none;
   }
 }
