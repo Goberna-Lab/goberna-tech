@@ -14,8 +14,8 @@ Pedido: formulario de inscripción al webinar del flyer «Campañas Ganadoras 20
 - **Cargo según el país:** con México o Guatemala, un desplegable con los cargos de ese país (lista del equipo, `CARGOS` en `src/campanas.js`) y
   «Otro cargo» para escribirlo; con otro país, campo de texto.
 - **Entrada:** el flyer se revela (desenfocado y oscuro → nítido) y lo cruza un destello; la tarjeta sube y los campos entran uno tras otro.
-- **«Deja un mensaje»** (31/12/2026): botón flotante abajo a la derecha que abre el WhatsApp de la campaña, +52 1 56 1058 4485. Entra el
-  ícono y el texto se descubre como cortinilla; en celular el texto se guarda a los segundos para no tapar el formulario.
+- **«Deja un mensaje»** (31/12/2026): botón secundario (verde en contorno) debajo de «Quiero inscribirme» que abre el WhatsApp de la campaña, +52 1 56 1058 4485.
+  (Antes de este hubo uno flotante, abajo a la derecha.)
 - Pendiente: el flyer dice «MODALIDAD VITUAL» (falta la R, viene así de diseño); el aviso de cookies en esta página; agregarla al sitemap.
 
 ## Aviso de cookies (30/11/2026)
